@@ -1,0 +1,126 @@
+/* New D'Katu — pembuka ala Reel: langit · pohon · tulisan · rumah (di atas style.css) */
+
+:root { --ease-out: cubic-bezier(.16, 1, .3, 1); }
+
+/* Header muncul setelah pembuka */
+.site-head > * { transition: opacity .9s var(--ease-out) .9s, transform .9s var(--ease-out) .9s; }
+.is-loading .site-head > * { opacity: 0; transform: translateY(-14px); }
+
+/* Lapisan foto */
+.tour { background: #8fc3f2; }
+.scene { transform-origin: 50% 50%; }
+.layer { position: absolute; inset: 0; will-change: transform; transform-origin: 42% 68%; }
+.layer img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill;
+  transition: transform 2.2s var(--ease-out), opacity 1.2s ease;
+}
+.layer.sky img { transform: scale(1.04); }
+.layer.house img, .layer.trees img { transform: scale(1.04); transform-origin: 50% 100%; }
+.is-loading .layer.sky img { transform: scale(1.16); }
+.is-loading .layer.house img, .is-loading .layer.trees img { transform: scale(1.12) translateY(2%); opacity: 0; }
+
+/* Tulisan besar: tiap baris dipotong di garis dasar, huruf naik dari balik atap */
+.word-wrap {
+  position: absolute; left: 50%; top: 0;
+  font-family: var(--display); line-height: 1; white-space: nowrap;
+  transform: translate(-50%, 0); will-change: transform, opacity;
+  padding-inline: .04em;
+}
+.word-wrap .hero-word {
+  position: static; transform: none; font-size: inherit; text-shadow: none; will-change: auto;
+  display: flex; gap: .22em; color: #fff; user-select: none;
+}
+.stacked .hero-word { flex-direction: column; align-items: center; gap: .02em; }
+.hero-word .row { display: flex; height: .86em; overflow: hidden; }
+.hero-word .ch {
+  display: inline-block; transform: translateY(105%);
+  transition: transform 1.25s var(--ease-out);
+  transition-delay: calc(.35s + var(--i) * 70ms);
+  text-shadow: 0 6px 40px rgba(10, 50, 110, .18);
+}
+.is-ready .hero-word .ch { transform: translateY(0); }
+
+.hero-meta { transition: opacity 1s ease 1.2s; }
+.is-loading .hero-meta { opacity: 0 !important; }
+.tour-shade {
+  background: linear-gradient(180deg, rgba(10,30,60,.18) 0%, rgba(10,30,60,0) 22%, rgba(20,15,10,0) 62%, rgba(20,15,10,.62) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-loading .layer img, .is-loading .site-head > *, .is-loading .scroll-cue { transform: none !important; opacity: 1 !important; }
+  .hero-word .ch { transform: none !important; transition: none !important; }
+  .layer img { transition: none !important; }
+  .word-wrap { opacity: 1 !important; }
+  .hero-meta, .scroll-cue, .site-head > * { transition: none !important; }
+  .scroll-cue .wheel, .scroll-cue .chev { animation: none; }
+  .is-loading .hero-meta { opacity: 1 !important; }
+}
+
+/* ---------- Menu tengah, teks lebih tegas ---------- */
+@media (min-width: 761px) {
+  .site-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .site-head .nav-pill { grid-column: 2; }
+  .site-head .book { grid-column: 3; justify-self: end; }
+}
+.site-head .nav-pill { padding: .35rem; gap: .2rem; box-shadow: 0 8px 28px rgba(10, 30, 60, .16); }
+.site-head .nav-pill a { color: var(--ink); font-weight: 600; font-size: 1rem; letter-spacing: .005em; padding: .6rem 1.2rem; text-align: center; }
+.site-head .nav-pill a:hover, .site-head .nav-pill a:focus-visible { background: var(--cream-2); }
+.site-head .book { font-weight: 600; }
+
+/* ---------- Petunjuk scroll ---------- */
+.scroll-cue {
+  position: absolute; left: 50%; bottom: clamp(1rem, 3.2vh, 1.8rem); transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: .45rem;
+  background: rgba(20, 16, 12, .45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,.18); border-radius: 18px; padding: .65rem 1.1rem .5rem; cursor: pointer; color: #fff;
+  font: 600 .9rem/1.2 var(--sans); letter-spacing: .02em; text-shadow: 0 1px 10px rgba(0,0,0,.45);
+  transition: opacity 1s ease 1.6s; will-change: opacity;
+}
+.is-loading .scroll-cue { opacity: 0 !important; }
+.scroll-cue .mouse {
+  width: 26px; height: 40px; border: 2px solid rgba(255,255,255,.95); border-radius: 14px;
+  display: flex; justify-content: center; padding-top: 7px; 
+}
+.scroll-cue .wheel { width: 4px; height: 8px; border-radius: 2px; background: #fff; animation: wheel 1.8s ease-in-out infinite; }
+.scroll-cue .chev {
+  width: 10px; height: 10px; border-right: 2px solid #fff; border-bottom: 2px solid #fff;
+  transform: rotate(45deg); margin-top: -.15rem; animation: chev 1.8s ease-in-out infinite;
+}
+.scroll-cue:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 12px; }
+@keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(12px); opacity: 0; } 100% { transform: translateY(0); opacity: 0; } }
+@keyframes chev { 0%, 100% { transform: translateY(0) rotate(45deg); opacity: .5; } 50% { transform: translateY(5px) rotate(45deg); opacity: 1; } }
+@media (min-width: 761px) and (max-width: 1099px) {
+  .scroll-cue { left: auto; right: clamp(1rem, 3vw, 2.2rem); transform: none; }
+}
+@media (max-width: 760px) {
+  .scroll-cue { left: 1rem; transform: none; flex-direction: row; gap: .6rem; padding: .45rem .9rem .45rem .6rem; bottom: 1.25rem; border-radius: 999px; }
+  .scroll-cue .mouse { width: 22px; height: 34px; padding-top: 6px; }
+  .scroll-cue .chev { display: none; }
+}
+
+/* ---------- Ruang tamu: foto desktop & HP ---------- */
+.inside picture { position: absolute; inset: 0; display: block; }
+.inside picture img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+@media (orientation: portrait) { .inside picture img { object-position: 48% 60%; } }
+@media (prefers-reduced-motion: reduce) { .inside picture { position: absolute; } }
+
+/* ---------- HP: teks ruang tamu lebih ringkas ---------- */
+@media (max-width: 560px) {
+  .inside-copy h2 { font-size: 2.2rem; line-height: .92; margin-bottom: .45rem; }
+  .inside-copy p { font-size: .88rem; line-height: 1.5; margin-bottom: .6rem; }
+  .inside-copy .chips { gap: .35rem; margin-top: .5rem; }
+  .inside-copy .chip { font-size: .72rem; padding: .25rem .6rem; }
+  .inside-copy .actions { gap: .5rem; margin-top: .8rem; }
+  .inside-copy .btn { font-size: .88rem; padding: .7rem 1rem; border-radius: 12px; }
+}
+
+/* ---------- HP: teks pembuka ringkas di bawah rumah ---------- */
+@media (max-width: 560px) {
+  .hero-meta { bottom: 4.6rem; }
+  .hero-meta p { font-size: .88rem; line-height: 1.5; }
+  .hero-meta .chips { flex-wrap: nowrap; gap: .35rem; margin-top: .55rem; }
+  .hero-meta .chip { font-size: .72rem; padding: .28rem .6rem; white-space: nowrap; }
+}
+@media (max-width: 560px) and (max-height: 720px) {
+  .hero-meta .meta-more { display: none; }
+}

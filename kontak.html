@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kontak & Pemesanan — New D'Katu Guest House, Salatiga</title>
+  <meta name="description" content="Cek ketersediaan tanggal dan pesan New D'Katu Guest House lewat Airbnb.">
+  <meta name="theme-color" content="#fff8e7">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-head solid">
+    <a class="logo" href="index.html">NEW D’KATU</a>
+    <nav id="main-menu" class="nav-pill" aria-label="Menu utama">
+      <a href="index.html#galeri">Galeri</a>
+      <a href="informasi.html">Informasi</a>
+      <a href="kontak.html" aria-current="page">Kontak</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-label="Buka menu" aria-controls="main-menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="sec page-top" id="pesan">
+      <div class="wrap contact">
+        <div>
+          <h1 class="page-title">Kontak</h1>
+          <p class="lead">Lihat harga dan ketersediaan untuk masa inap Anda.</p>
+          <div class="stack" style="display:grid;gap:.8rem;margin-top:1.6rem;max-width:26rem">
+
+            <a class="btn btn-air" data-airbnb href="https://www.airbnb.co.id/rooms/1337240351821232896" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3v-9Z"/><path d="M10 20v-5h4v5"/></svg>
+              Lihat rumah di Airbnb
+            </a>
+          </div>
+        </div>
+
+        <form class="book-form" id="book-form" action="https://www.airbnb.co.id/rooms/1337240351821232896" method="get" target="_blank" rel="noopener">
+          <h2 style="margin:0 0 1rem;font-size:1.3rem">Tanggal menginap</h2>
+          <div class="row">
+            <div class="field"><label for="ci">Check-in</label><input id="ci" name="check_in" type="date" required></div>
+            <div class="field"><label for="co">Check-out</label><input id="co" name="check_out" type="date" required></div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="guests">Jumlah tamu dewasa</label>
+              <select id="guests" name="adults">
+                <option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option>
+                <option>6</option><option>7</option><option>8</option><option>9</option>
+              </select>
+            </div>
+          </div>
+          <div class="stack"><button class="btn btn-dark" type="submit">Cek tanggal di Airbnb</button></div>
+          <p class="form-msg" role="status"></p>
+          <p class="note">Airbnb terbuka di tab baru. Anda dapat menambahkan anak atau bayi dan melihat harga sebelum memesan.</p>
+        </form>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>“Nikmati ketenangan menginap di satu rumah bersama keluarga atau sahabat Anda”</span>
+        <span>“Nikmati ketenangan menginap di satu rumah bersama keluarga atau sahabat Anda”</span>
+      </div>
+    </div>
+
+    <section class="sec" id="faq" style="padding-top:0">
+      <div class="wrap faq">
+        <h2>FAQ <small>Frequently Asked Questions</small></h2>
+        <div>
+          <details open>
+            <summary>Apakah rumah ini disewakan per kamar atau satu rumah utuh?</summary>
+            <p>Kami hanya menyewakan <strong>satu rumah utuh</strong> untuk satu penyewa dalam satu waktu. Anda mendapatkan privasi penuh dan tidak akan digabung dengan tamu lain.</p>
+          </details>
+          <details>
+            <summary>Jam berapa waktu check-in dan check-out?</summary>
+            <p>Check-in mulai pukul <strong>14.00 WIB</strong> dan check-out maksimal pukul <strong>12.00 WIB</strong>. Jika ingin <em>early check-in</em> atau <em>late check-out</em>, silakan hubungi kami terlebih dahulu untuk mengecek jadwal.</p>
+          </details>
+          <details>
+            <summary>Bagaimana cara melakukan pemesanan dan pembayaran?</summary>
+            <p>Pilih tanggal dan jumlah tamu di Airbnb. Harga, ketentuan pembayaran, dan konfirmasi pemesanan tersedia di sana.</p>
+          </details>
+          <details>
+            <summary>Berapa kapasitas maksimal tamu?</summary>
+            <p>Rumah ini untuk maksimal 9 tamu dengan 10 tempat tidur. Extra bed bisa disiapkan dengan biaya tambahan — kabari kami dulu jika rombongan lebih dari 10 orang.</p>
+          </details>
+          <details>
+            <summary>Apakah bisa menginap jangka panjang?</summary>
+            <p>Bisa, termasuk menginap 28 malam atau lebih. Untuk menginap lama kami meminta foto KTP dan deposit yang besarnya menyesuaikan lama menginap.</p>
+          </details>
+          <details>
+            <summary>Apa saja aturan rumahnya?</summary>
+            <p>Dilarang merokok di dalam rumah (termasuk vape), tidak untuk foto atau video komersial, dan mohon kunci rumah saat check-out. Sebelum pulang, jangan tinggalkan sisa makanan dan pastikan peralatan dapur sudah bersih.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div>
+        <a class="logo" href="index.html">NEW D’KATU</a>
+        <p>Jl. Merdeka Sel. III, Sidorejo Lor, Kec. Sidorejo, Kota Salatiga, Jawa Tengah 50714</p>
+      </div>
+      <nav aria-label="Tautan bawah">
+        <a href="index.html#galeri">Galeri</a>
+        <a href="informasi.html">Informasi</a>
+        <a href="kontak.html">Kontak</a>
+        <a data-airbnb href="https://www.airbnb.co.id/rooms/1337240351821232896" target="_blank" rel="noopener">Airbnb</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/main.js" defer></script>
+</body>
+</html>
