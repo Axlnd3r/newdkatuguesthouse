@@ -208,6 +208,10 @@
   const side = $(".hero-side", tour);
   const cue = $(".scroll-cue", tour);
   if (cue) cue.addEventListener("click", () => scrollBy({ top: innerHeight * 0.9, behavior: motion.matches ? "auto" : "smooth" }));
+  // while the scroll hint shows, the phone "Cek tanggal" button waits (they share the bottom-left corner)
+  const cueOn = (on) => document.documentElement.classList.toggle("cue-on", !!cue && on);
+  cueOn(scrollY < 40);
+  addEventListener("scroll", () => { if (motion.matches) cueOn(scrollY < 40); }, { passive: true });
   const inside = $(".inside", tour);
   const insideImg = $(".inside img", tour);
   const insideCopy = $(".inside-copy", tour);
@@ -276,6 +280,7 @@
       const o = 1 - ramp(p, 0, 0.05);
       cue.style.opacity = String(o);
       cue.style.pointerEvents = o > 0.3 ? "auto" : "none";
+      cueOn(o > 0.05);
     }
     meta.style.transform = `translateY(${ramp(p, 0, 0.12) * 20}px)`;
     scene.style.opacity = String(1 - ramp(p, 0.5, 0.62));
