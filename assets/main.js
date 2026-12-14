@@ -10,7 +10,7 @@
 
   /* ================= DATA ================= */
   const GUEST_TWIN_PHOTO = "bedroom-4-twin";
-  const DIM = {"bedroom-queen-01":[1086,1448],"exterior-14":[1561,1800],"exterior-15":[1800,1012],"exterior-16":[1800,1350],"exterior-17":[1013,1800],"exterior-18":[1800,1012],"exterior-19":[1800,1012],"living-room-1-01":[1350,1800],"living-room-2-01":[1350,1800],"living-room-2-02":[1013,1800],"living-room-2-03":[1350,1800],"ruang-tamu-01":[863,1152],"ruang-tamu-02":[863,1152],"ruang-keluarga-01":[900,1600],"ruang-keluarga-02":[1600,900],"bedroom-1-01":[1013,1800],"bedroom-1-02":[1013,1800],"bedroom-1-03":[1012,1800],"bedroom-2-01":[1013,1800],"bedroom-2-02":[1350,1800],"bedroom-2-03":[1012,1800],"bedroom-2-04":[1086,1448],"bedroom-3-01":[1350,1800],"bedroom-3-02":[1350,1800],"bedroom-3-03":[1012,1800],"bedroom-3-04":[1012,1800],"bedroom-4-01":[1350,1800],"bedroom-4-02":[1013,1800],"bedroom-4-03":[1013,1800],"bedroom-4-04":[1013,1800],"full-kitchen-01":[1013,1800],"full-kitchen-02":[1013,1800],"full-kitchen-03":[1350,1800],"full-kitchen-04":[1350,1800],"full-kitchen-03-original":[2160,2880],"full-kitchen-04-enhanced":[1087,1447],"dining-area-01":[1350,1800],"dining-area-02":[1350,1800],"dining-area-03":[1266,1800],"full-bathroom-1-01":[1013,1800],"full-bathroom-1-02":[1013,1800],"full-bathroom-1-03":[1013,1800],"full-bathroom-1-04":[1013,1800],"full-bathroom-2-01":[1350,1800],"full-bathroom-2-02":[1013,1800],"full-bathroom-2-03":[1013,1800],"patio-01":[1013,1800],"patio-02":[1013,1800],"patio-03":[1350,1800],"patio-04":[1800,1350],"garden-01":[1350,1800],"garden-03":[1013,1800],"garden-04":[1800,1012],"garden-06":[1800,1012],"garden-08":[1350,1800],"garden-10":[1350,1800],"front-garden-01":[1013,1800],"front-garden-04":[1800,1012],"front-garden-05":[1013,1800],"cover-01":[1800,1350],"additional-01":[1013,1800],"additional-02":[1800,1350],"additional-03":[1800,1350]};
+  const DIM = {"bedroom-queen-01":[1086,1448],"exterior-14":[1561,1800],"exterior-15":[1800,1012],"exterior-16":[1800,1350],"exterior-17":[1013,1800],"exterior-18":[1800,1012],"parking-01":[863,1152],"exterior-19":[1800,1012],"living-room-1-01":[1350,1800],"living-room-2-01":[1350,1800],"living-room-2-02":[1013,1800],"living-room-2-03":[1350,1800],"ruang-tamu-01":[863,1152],"ruang-tamu-02":[863,1152],"ruang-keluarga-01":[900,1600],"ruang-keluarga-02":[1600,900],"bedroom-1-01":[1013,1800],"bedroom-1-02":[1013,1800],"bedroom-1-03":[1012,1800],"bedroom-2-01":[1013,1800],"bedroom-2-02":[1350,1800],"bedroom-2-03":[1012,1800],"bedroom-2-04":[1086,1448],"bedroom-3-01":[1350,1800],"bedroom-3-02":[1350,1800],"bedroom-3-03":[1012,1800],"bedroom-3-04":[1012,1800],"bedroom-4-01":[1350,1800],"bedroom-4-02":[1013,1800],"bedroom-4-03":[1013,1800],"bedroom-4-04":[1013,1800],"full-kitchen-01":[1013,1800],"full-kitchen-02":[1013,1800],"full-kitchen-03":[1350,1800],"full-kitchen-04":[1350,1800],"full-kitchen-03-original":[2160,2880],"full-kitchen-04-enhanced":[1087,1447],"dining-area-01":[1350,1800],"dining-area-02":[1350,1800],"dining-area-03":[1266,1800],"full-bathroom-1-01":[1013,1800],"full-bathroom-1-02":[1013,1800],"full-bathroom-1-03":[1013,1800],"full-bathroom-1-04":[1013,1800],"full-bathroom-2-01":[1350,1800],"full-bathroom-2-02":[1013,1800],"full-bathroom-2-03":[1013,1800],"patio-01":[1013,1800],"patio-02":[1013,1800],"patio-03":[1350,1800],"patio-04":[1800,1350],"garden-01":[1350,1800],"garden-03":[1013,1800],"garden-04":[1800,1012],"garden-06":[1800,1012],"garden-08":[1350,1800],"garden-10":[1350,1800],"front-garden-01":[1013,1800],"front-garden-04":[1800,1012],"front-garden-05":[1013,1800],"cover-01":[1800,1350],"additional-01":[1013,1800],"additional-02":[1800,1350],"additional-03":[1800,1350]};
 
   const ROOMS = [
     { id: "kamar-utama", title: "Kamar Tidur Utama",
@@ -31,9 +31,6 @@
     { id: "dapur", title: "Dapur & Ruang Makan",
       text: "Lengkap dengan peralatan masak dan alat makan untuk makan bersama.",
       photos: ["full-kitchen-03-original", "full-kitchen-04-enhanced", "dining-area-01", "dining-area-02"] },
-    { id: "teras", title: "Teras Belakang",
-      text: "Sudut santai menghadap taman untuk kopi pagi — favorit tamu saat hujan turun.",
-      photos: ["patio-04", "patio-03", "patio-02", "patio-01", "garden-04"] },
     { id: "kamar-mandi", title: "Kamar Mandi",
       text: "Dua kamar mandi bersih dengan air hangat untuk merilekskan badan.",
       photos: ["full-bathroom-2-01", "full-bathroom-1-05"] },
@@ -48,6 +45,7 @@
     ["additional-03", "Sawah di sekitar rumah"],
     ["front-garden-04", "Halaman depan"],
     ["exterior-14", "Lingkungan perbukitan"],
+    ["parking-01", "Tempat Parkir Mobil Luas"],
   ];
 
   /* ================= Helpers ================= */
@@ -173,7 +171,7 @@
       const b = document.createElement("button");
       b.type = "button";
       b.setAttribute("aria-label", `Lihat foto: ${cap}`);
-      b.innerHTML = `<figure style="margin:0"><img src="${src(n)}" width="${w}" height="${h}" alt="${cap}" loading="lazy" decoding="async"><figcaption>${cap}</figcaption></figure>`;
+      b.innerHTML = `<figure><img src="${src(n)}" width="${w}" height="${h}" alt="${cap}" loading="lazy" decoding="async"><figcaption>${cap}</figcaption></figure>`;
       b.addEventListener("click", () => lbOpen("Spot favorit", HIGHLIGHT, k));
       hlEl.appendChild(b);
     });
