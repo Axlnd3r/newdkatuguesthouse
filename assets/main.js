@@ -33,7 +33,7 @@
       photos: ["patio-04", "patio-03", "patio-02", "patio-01", "garden-04"] },
     { id: "kamar-mandi", title: "Kamar Mandi",
       text: "Dua kamar mandi bersih dengan air hangat untuk merilekskan badan.",
-      photos: ["full-bathroom-2-01", "full-bathroom-1-01", "full-bathroom-1-04"] },
+      photos: ["full-bathroom-2-01", "full-bathroom-1-05"] },
   ];
 
   const HIGHLIGHT = [
