@@ -162,6 +162,17 @@
     </div>
   </dialog>
 
+  <svg class="photo-filter" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="kitchen-photo-correction" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncR type="gamma" amplitude="1" exponent=".86"/>
+        <feFuncG type="gamma" amplitude="1" exponent=".86"/>
+        <feFuncB type="gamma" amplitude="1" exponent=".86"/>
+      </feComponentTransfer>
+      <feConvolveMatrix order="3" kernelMatrix="0 -.10 0 -.10 1.40 -.10 0 -.10 0" preserveAlpha="true"/>
+    </filter>
+  </svg>
+
   <script src="assets/main.js" defer></script>
 </body>
 </html>
