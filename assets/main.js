@@ -9,6 +9,7 @@
   };
 
   /* ================= DATA ================= */
+  const GUEST_TWIN_PHOTO = "bedroom-4-twin";
   const DIM = {"exterior-14":[1561,1800],"exterior-15":[1800,1012],"exterior-16":[1800,1350],"exterior-17":[1013,1800],"exterior-18":[1800,1012],"exterior-19":[1800,1012],"living-room-1-01":[1350,1800],"living-room-2-01":[1350,1800],"living-room-2-02":[1013,1800],"living-room-2-03":[1350,1800],"bedroom-1-01":[1013,1800],"bedroom-1-02":[1013,1800],"bedroom-1-03":[1012,1800],"bedroom-2-01":[1013,1800],"bedroom-2-02":[1350,1800],"bedroom-2-03":[1012,1800],"bedroom-3-01":[1350,1800],"bedroom-3-02":[1350,1800],"bedroom-3-03":[1012,1800],"bedroom-3-04":[1012,1800],"bedroom-4-01":[1350,1800],"bedroom-4-02":[1013,1800],"bedroom-4-03":[1013,1800],"bedroom-4-04":[1013,1800],"full-kitchen-01":[1013,1800],"full-kitchen-02":[1013,1800],"full-kitchen-03":[1350,1800],"full-kitchen-04":[1350,1800],"dining-area-01":[1350,1800],"dining-area-02":[1350,1800],"dining-area-03":[1266,1800],"full-bathroom-1-01":[1013,1800],"full-bathroom-1-02":[1013,1800],"full-bathroom-1-03":[1013,1800],"full-bathroom-1-04":[1013,1800],"full-bathroom-2-01":[1350,1800],"full-bathroom-2-02":[1013,1800],"full-bathroom-2-03":[1013,1800],"patio-01":[1013,1800],"patio-02":[1013,1800],"patio-03":[1350,1800],"patio-04":[1800,1350],"garden-01":[1350,1800],"garden-03":[1013,1800],"garden-04":[1800,1012],"garden-06":[1800,1012],"garden-08":[1350,1800],"garden-10":[1350,1800],"front-garden-01":[1013,1800],"front-garden-04":[1800,1012],"front-garden-05":[1013,1800],"cover-01":[1800,1350],"additional-01":[1013,1800],"additional-02":[1800,1350],"additional-03":[1800,1350]};
 
   const ROOMS = [
@@ -20,7 +21,7 @@
       photos: ["living-room-1-01", "dining-area-03", "living-room-2-01", "living-room-2-03", "living-room-2-02"] },
     { id: "kamar-tamu", title: "Kamar Tidur Tamu",
       text: "Tiga kamar ber-AC yang tenang dan sejuk — pas untuk anak atau rombongan.",
-      photos: ["bedroom-3-01", "bedroom-3-02", "bedroom-3-03", "bedroom-3-04", "bedroom-4-01", "bedroom-4-02", "bedroom-4-03", "bedroom-4-04", "bedroom-1-01", "bedroom-1-02", "bedroom-1-03"] },
+      photos: ["bedroom-3-01", "bedroom-3-02", "bedroom-3-03", "bedroom-3-04", GUEST_TWIN_PHOTO, "bedroom-1-01", "bedroom-1-03"] },
     { id: "dapur", title: "Dapur & Ruang Makan",
       text: "Lengkap dengan peralatan masak dan alat makan untuk makan bersama.",
       photos: ["full-kitchen-03", "full-kitchen-04", "full-kitchen-01", "full-kitchen-02", "dining-area-01", "dining-area-02"] },
@@ -29,7 +30,7 @@
       photos: ["patio-04", "patio-03", "patio-02", "patio-01", "garden-04"] },
     { id: "kamar-mandi", title: "Kamar Mandi",
       text: "Dua kamar mandi bersih dengan air hangat untuk merilekskan badan.",
-      photos: ["full-bathroom-2-01", "full-bathroom-2-02", "full-bathroom-2-03", "full-bathroom-1-01", "full-bathroom-1-02", "full-bathroom-1-03", "full-bathroom-1-04"] },
+      photos: ["full-bathroom-2-01", "full-bathroom-1-01", "full-bathroom-1-04"] },
   ];
 
   const HIGHLIGHT = [
@@ -82,13 +83,15 @@
   $$("[data-maps]").forEach((a) => (a.href = CONFIG.maps));
   /* ================= Lightbox ================= */
   const lb = $("#lightbox");
+  const lbImage = lb?.querySelector(".lb-fig img");
+  const phoneGallery = matchMedia("(max-width: 760px)");
+  const lbPhotoSrc = (name) => src(name, name === GUEST_TWIN_PHOTO && phoneGallery.matches ? "mobile-l" : "l");
   let lbList = [], lbIdx = 0;
   function lbShow(i) {
     lbIdx = (i + lbList.length) % lbList.length;
     const [name, cap] = lbList[lbIdx];
-    const img = $(".lb-fig img", lb);
-    img.src = src(name, "l");
-    img.alt = cap || "";
+    lbImage.src = lbPhotoSrc(name);
+    lbImage.alt = cap || "";
     $(".lb-count", lb).textContent = `${lbIdx + 1} / ${lbList.length}`;
     $$(".lb-thumbs button", lb).forEach((b, k) => b.setAttribute("aria-current", String(k === lbIdx)));
     const cur = $$(".lb-thumbs button", lb)[lbIdx];
@@ -98,7 +101,7 @@
         - (thumbs.clientWidth - cur.offsetWidth) / 2;
     }
     // preload neighbour
-    new Image().src = src(lbList[(lbIdx + 1) % lbList.length][0], "l");
+    new Image().src = lbPhotoSrc(lbList[(lbIdx + 1) % lbList.length][0]);
   }
   function lbOpen(title, list, start = 0) {
     if (!lb) return;
@@ -118,6 +121,9 @@
     lbShow(start);
   }
   if (lb) {
+    phoneGallery.addEventListener("change", () => {
+      if (lb.open && lbList[lbIdx][0] === GUEST_TWIN_PHOTO) lbImage.src = lbPhotoSrc(GUEST_TWIN_PHOTO);
+    });
     $(".lb-close", lb).addEventListener("click", () => lb.close());
     $(".lb-prev", lb).addEventListener("click", () => lbShow(lbIdx - 1));
     $(".lb-next", lb).addEventListener("click", () => lbShow(lbIdx + 1));
