@@ -1,0 +1,69 @@
+{
+  "rooms": [
+    {
+      "title": "Kamar Tidur Utama",
+      "description": "Kamar dengan ranjang besar, cahaya alami, dan kamar mandi dalam.",
+      "photos": [
+        "/img/galeri/bedroom-2-02-l.webp",
+        "/img/galeri/bedroom-2-04-l.webp",
+        "/img/galeri/bedroom-2-01-l.webp",
+        "/img/galeri/full-bathroom-2-01-l.webp",
+        "/img/galeri/full-bathroom-2-03-l.webp"
+      ]
+    },
+    {
+      "title": "Ruang Keluarga",
+      "description": "Tempat favorit untuk berkumpul, menonton film, dan berbincang hangat.",
+      "photos": [
+        "/img/galeri/ruang-keluarga-foto-01-l.webp",
+        "/img/galeri/ruang-keluarga-foto-02-l.webp",
+        "/img/galeri/ruang-keluarga-foto-03-l.webp",
+        "/img/galeri/ruang-keluarga-foto-04-l.webp"
+      ]
+    },
+    {
+      "title": "Ruang Tamu",
+      "description": "Area duduk untuk menerima tamu dan berbincang.",
+      "photos": [
+        "/img/galeri/ruang-tamu-01-l.webp",
+        "/img/galeri/ruang-tamu-02-l.webp"
+      ]
+    },
+    {
+      "title": "Kamar Tidur Twin Bed",
+      "description": "Kamar ber-AC dengan dua tempat tidur terpisah.",
+      "photos": [
+        "/img/galeri/bedroom-3-01-l.webp",
+        "/img/galeri/bedroom-3-02-l.webp",
+        "/img/galeri/bedroom-3-03-l.webp",
+        "/img/galeri/bedroom-3-04-l.webp",
+        "/img/galeri/bedroom-4-twin-l.webp"
+      ]
+    },
+    {
+      "title": "Kamar Tidur Queen Bed",
+      "description": "Kamar ber-AC dengan tempat tidur queen.",
+      "photos": [
+        "/img/galeri/bedroom-queen-01-l.webp"
+      ]
+    },
+    {
+      "title": "Dapur & Ruang Makan",
+      "description": "Lengkap dengan peralatan masak dan alat makan untuk makan bersama.",
+      "photos": [
+        "/img/galeri/full-kitchen-03-original-l.webp",
+        "/img/galeri/full-kitchen-04-enhanced-l.webp",
+        "/img/galeri/dining-area-01-l.webp",
+        "/img/galeri/dining-area-02-l.webp"
+      ]
+    },
+    {
+      "title": "Kamar Mandi",
+      "description": "Dua kamar mandi bersih dengan air hangat untuk merilekskan badan.",
+      "photos": [
+        "/img/galeri/full-bathroom-2-01-l.webp",
+        "/img/galeri/full-bathroom-1-05-l.webp"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "photos": [
+    {
+      "title": "Pemandangan gunung & sawah",
+      "image": "/img/galeri/cover-01-l.webp"
+    },
+    {
+      "title": "Taman belakang",
+      "image": "/img/galeri/garden-10-l.webp"
+    },
+    {
+      "title": "Tampak depan",
+      "image": "/img/galeri/exterior-18-l.webp"
+    },
+    {
+      "title": "Teras belakang",
+      "image": "/img/galeri/patio-04-l.webp"
+    },
+    {
+      "title": "Taman yang asri",
+      "image": "/img/galeri/garden-06-l.webp"
+    },
+    {
+      "title": "Sawah di sekitar rumah",
+      "image": "/img/galeri/additional-03-l.webp"
+    },
+    {
+      "title": "Halaman depan",
+      "image": "/img/galeri/front-garden-04-l.webp"
+    },
+    {
+      "title": "Lingkungan perbukitan",
+      "image": "/img/galeri/exterior-14-l.webp"
+    },
+    {
+      "title": "Tempat Parkir Mobil Luas",
+      "image": "/img/galeri/parking-01-l.webp"
+    }
+  ]
+}

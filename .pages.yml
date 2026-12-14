@@ -1,0 +1,91 @@
+media:
+  input: img/galeri
+  output: /img/galeri
+  label: Foto Galeri
+  extensions: [jpg, jpeg, png, webp, avif]
+  rename: random
+
+content:
+  - name: highlight
+    label: Highlight
+    type: file
+    path: content/highlights.json
+    operations: false
+    fields:
+      - name: photos
+        label: Foto Highlight
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: '{index}. {title}'
+        fields:
+          - name: title
+            label: Judul foto
+            type: string
+            required: true
+          - name: image
+            label: Foto
+            type: image
+            required: true
+
+  - name: rooms
+    label: Galeri Ruangan
+    type: file
+    path: content/rooms.json
+    operations: false
+    fields:
+      - name: rooms
+        label: Ruangan
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - name: title
+            label: Nama ruangan
+            type: string
+            required: true
+          - name: description
+            label: Deskripsi singkat
+            type: text
+            required: true
+          - name: photos
+            label: Foto ruangan
+            description: Foto pertama dipakai sebagai sampul. Geser foto untuk mengubah urutan.
+            type: image
+            required: true
+            list:
+              min: 1
+
+  - name: contact
+    label: Kontak
+    type: file
+    path: content/contact.json
+    operations: false
+    fields:
+      - name: whatsapp
+        label: Nomor WhatsApp
+        description: Gunakan kode negara, misalnya +62 812-3456-7890.
+        type: string
+        required: true
+        pattern:
+          regex: '^\+?[1-9][0-9 ()-]{7,22}$'
+          message: Masukkan nomor WhatsApp dengan kode negara, misalnya +62.
+      - name: email
+        label: Email
+        type: string
+        required: true
+        pattern:
+          regex: '^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$'
+          message: Masukkan alamat email yang lengkap.
+      - name: airbnb
+        label: Tautan Airbnb
+        type: string
+        required: true
+        pattern:
+          regex: '^https://[^\s]+$'
+          message: Salin tautan Airbnb yang dimulai dengan https://.

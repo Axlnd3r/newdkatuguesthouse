@@ -325,8 +325,8 @@ section { scroll-margin-top: 5rem; }
 @media (min-width: 761px) { .fab { display: none; } }
 
 /* ---------- Lightbox ---------- */
-img[src^="img/full-kitchen-03-original-"], img[src^="img/parking-01-"] { filter: url("#natural-photo-correction"); }
-img[src^="img/ruang-keluarga-foto-"] { filter: url("#family-photo-sharpen"); }
+img[src*="/full-kitchen-03-original-"], img[src*="/parking-01-"] { filter: url("#natural-photo-correction"); }
+img[src*="/ruang-keluarga-foto-"] { filter: url("#family-photo-sharpen"); }
 .photo-filter { position: absolute; }
 .lb { border: 0; padding: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; background: rgba(12,10,8,.94); color: #fff; }
 .lb::backdrop { background: rgba(12,10,8,.94); }

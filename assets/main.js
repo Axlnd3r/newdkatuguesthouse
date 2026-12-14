@@ -1,57 +1,51 @@
-/* New D'Katu Guest House — draf. Semua data di bagian CONFIG & DATA bisa diubah. */
+/* New D'Katu Guest House */
 (() => {
   "use strict";
 
-  /* ================= CONFIG (isi oleh pemilik) ================= */
-  const CONFIG = {
-    airbnb: "https://www.airbnb.co.id/rooms/1337240351821232896",
-    maps: "https://www.google.com/maps/place/d'Katu+Guest+House/@-7.3078579,110.4872733,17z",
-  };
-
-  /* ================= DATA ================= */
-  const GUEST_TWIN_PHOTO = "bedroom-4-twin";
-  const DIM = {"bedroom-queen-01":[1086,1448],"exterior-14":[1561,1800],"exterior-15":[1800,1012],"exterior-16":[1800,1350],"exterior-17":[1013,1800],"exterior-18":[1800,1012],"parking-01":[863,1152],"exterior-19":[1800,1012],"living-room-1-01":[1350,1800],"living-room-2-01":[1350,1800],"living-room-2-02":[1013,1800],"living-room-2-03":[1350,1800],"ruang-tamu-01":[863,1152],"ruang-tamu-02":[863,1152],"ruang-keluarga-01":[900,1600],"ruang-keluarga-02":[1600,900],"ruang-keluarga-foto-01":[2160,2880],"ruang-keluarga-foto-02":[2025,2880],"ruang-keluarga-foto-03":[1125,2000],"ruang-keluarga-foto-04":[2000,1125],"bedroom-1-01":[1013,1800],"bedroom-1-02":[1013,1800],"bedroom-1-03":[1012,1800],"bedroom-2-01":[1013,1800],"bedroom-2-02":[1350,1800],"bedroom-2-03":[1012,1800],"bedroom-2-04":[1086,1448],"bedroom-3-01":[1350,1800],"bedroom-3-02":[1350,1800],"bedroom-3-03":[1012,1800],"bedroom-3-04":[1012,1800],"bedroom-4-01":[1350,1800],"bedroom-4-02":[1013,1800],"bedroom-4-03":[1013,1800],"bedroom-4-04":[1013,1800],"full-kitchen-01":[1013,1800],"full-kitchen-02":[1013,1800],"full-kitchen-03":[1350,1800],"full-kitchen-04":[1350,1800],"full-kitchen-03-original":[2160,2880],"full-kitchen-04-enhanced":[1087,1447],"dining-area-01":[1350,1800],"dining-area-02":[1350,1800],"dining-area-03":[1266,1800],"full-bathroom-1-01":[1013,1800],"full-bathroom-1-02":[1013,1800],"full-bathroom-1-03":[1013,1800],"full-bathroom-1-04":[1013,1800],"full-bathroom-2-01":[1350,1800],"full-bathroom-2-02":[1013,1800],"full-bathroom-2-03":[1013,1800],"patio-01":[1013,1800],"patio-02":[1013,1800],"patio-03":[1350,1800],"patio-04":[1800,1350],"garden-01":[1350,1800],"garden-03":[1013,1800],"garden-04":[1800,1012],"garden-06":[1800,1012],"garden-08":[1350,1800],"garden-10":[1350,1800],"front-garden-01":[1013,1800],"front-garden-04":[1800,1012],"front-garden-05":[1013,1800],"cover-01":[1800,1350],"additional-01":[1013,1800],"additional-02":[1800,1350],"additional-03":[1800,1350]};
-
-  const ROOMS = [
-    { id: "kamar-utama", title: "Kamar Tidur Utama",
-      text: "Kamar dengan ranjang besar, cahaya alami, dan kamar mandi dalam.",
-      photos: ["bedroom-2-02", "bedroom-2-04", "bedroom-2-01", "full-bathroom-2-01", "full-bathroom-2-03"] },
-    { id: "ruang-keluarga", title: "Ruang Keluarga",
-      text: "Tempat favorit untuk berkumpul, menonton film, dan berbincang hangat.",
-      photos: ["ruang-keluarga-foto-01", "ruang-keluarga-foto-02", "ruang-keluarga-foto-03", "ruang-keluarga-foto-04"] },
-    { id: "ruang-tamu", title: "Ruang Tamu",
-      text: "Area duduk untuk menerima tamu dan berbincang.",
-      photos: ["ruang-tamu-01", "ruang-tamu-02"] },
-    { id: "kamar-twin", title: "Kamar Tidur Twin Bed",
-      text: "Kamar ber-AC dengan dua tempat tidur terpisah.",
-      photos: ["bedroom-3-01", "bedroom-3-02", "bedroom-3-03", "bedroom-3-04", GUEST_TWIN_PHOTO] },
-    { id: "kamar-queen", title: "Kamar Tidur Queen Bed",
-      text: "Kamar ber-AC dengan tempat tidur queen.",
-      photos: ["bedroom-queen-01"] },
-    { id: "dapur", title: "Dapur & Ruang Makan",
-      text: "Lengkap dengan peralatan masak dan alat makan untuk makan bersama.",
-      photos: ["full-kitchen-03-original", "full-kitchen-04-enhanced", "dining-area-01", "dining-area-02"] },
-    { id: "kamar-mandi", title: "Kamar Mandi",
-      text: "Dua kamar mandi bersih dengan air hangat untuk merilekskan badan.",
-      photos: ["full-bathroom-2-01", "full-bathroom-1-05"] },
-  ];
-
-  const HIGHLIGHT = [
-    ["cover-01", "Pemandangan gunung & sawah"],
-    ["garden-10", "Taman belakang"],
-    ["exterior-18", "Tampak depan"],
-    ["patio-04", "Teras belakang"],
-    ["garden-06", "Taman yang asri"],
-    ["additional-03", "Sawah di sekitar rumah"],
-    ["front-garden-04", "Halaman depan"],
-    ["exterior-14", "Lingkungan perbukitan"],
-    ["parking-01", "Tempat Parkir Mobil Luas"],
-  ];
+  const mapsUrl = "https://www.google.com/maps/place/d\'Katu+Guest+House/@-7.3078579,110.4872733,17z";
 
   /* ================= Helpers ================= */
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const src = (n, size = "s") => `img/${n}-${size}.webp`;
+
+  async function readContent(name) {
+    const response = await fetch(`content/${name}.json`, { cache: "no-cache" });
+    if (!response.ok) throw new Error(`Gagal memuat konten ${name}.`);
+    return response.json();
+  }
+
+  function galleryPhoto(path, caption) {
+    const match = typeof path === "string" && path.match(/^\/img\/galeri\/(.+\.(?:jpe?g|png|webp|avif))$/i);
+    if (!match) return null;
+    let parts;
+    try {
+      parts = match[1].split("/").map((part) => decodeURIComponent(part));
+    } catch {
+      return null;
+    }
+    if (parts.some((part) => !part || part === "." || part === ".." || /[\u0000-\u001f\\/]/.test(part))) return null;
+    const filename = parts.map(encodeURIComponent).join("/");
+    const full = `img/galeri/${filename}`;
+    const legacyName = filename.match(/^([a-z0-9-]+)-l\.webp$/)?.[1];
+    return {
+      full, caption,
+      thumbnail: legacyName ? `img/${legacyName}-s.webp` : full,
+      mobile: legacyName === "bedroom-4-twin" ? "img/bedroom-4-twin-mobile-l.webp" : null,
+    };
+  }
+
+  function galleryThumbnail(photo, alt) {
+    const img = document.createElement("img");
+    img.alt = alt;
+    img.loading = "lazy";
+    img.decoding = "async";
+    if (photo.thumbnail !== photo.full) {
+      img.addEventListener("error", () => { img.src = photo.full; }, { once: true });
+    }
+    img.src = photo.thumbnail;
+    return img;
+  }
+
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const ramp = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
   const ease = (t) => t * t * (3 - 2 * t);
@@ -83,19 +77,43 @@
   }
 
   /* ================= Contact links ================= */
-  $$("[data-airbnb]").forEach((a) => (a.href = CONFIG.airbnb));
-  $$("[data-maps]").forEach((a) => (a.href = CONFIG.maps));
+  $$("[data-maps]").forEach((a) => (a.href = mapsUrl));
+  readContent("contact").then(({ airbnb, email, whatsapp }) => {
+    let bookingUrl;
+    try {
+      bookingUrl = new URL(airbnb);
+    } catch {
+      // Keep the existing booking links if this field is invalid.
+    }
+    if (bookingUrl?.protocol === "https:" && !bookingUrl.username && !bookingUrl.password) {
+      $$("a[data-airbnb]").forEach((a) => (a.href = bookingUrl.href));
+      $("#book-form")?.setAttribute("action", bookingUrl.href);
+    }
+    if (typeof email === "string" && /^[A-Z0-9._%+-]+@[A-Z0-9-]+(?:\.[A-Z0-9-]+)+$/i.test(email)) {
+      $$("[data-email]").forEach((a) => (a.href = `mailto:${encodeURIComponent(email).replace("%40", "@")}`));
+      $$("[data-email-address]").forEach((label) => (label.textContent = email));
+    }
+    const number = typeof whatsapp === "string" && whatsapp.replace(/\D/g, "");
+    if (number && /^[1-9]\d{7,14}$/.test(number)) {
+      const url = `https://wa.me/${number}`;
+      const message = "Halo, saya ingin bertanya tentang New D’Katu Guest House.";
+      $$("[data-whatsapp]").forEach((a) => {
+        a.href = a.hasAttribute("data-whatsapp-message") ? `${url}?text=${encodeURIComponent(message)}` : url;
+      });
+    }
+  }).catch((error) => console.warn(error));
+
   /* ================= Lightbox ================= */
   const lb = $("#lightbox");
   const lbImage = lb?.querySelector(".lb-fig img");
   const phoneGallery = matchMedia("(max-width: 760px)");
-  const lbPhotoSrc = (name) => src(name, name === GUEST_TWIN_PHOTO && phoneGallery.matches ? "mobile-l" : "l");
+  const lbPhotoSrc = (photo) => phoneGallery.matches && photo.mobile ? photo.mobile : photo.full;
   let lbList = [], lbIdx = 0;
   function lbShow(i) {
     lbIdx = (i + lbList.length) % lbList.length;
-    const [name, cap] = lbList[lbIdx];
-    lbImage.src = lbPhotoSrc(name);
-    lbImage.alt = cap || "";
+    const photo = lbList[lbIdx];
+    lbImage.src = lbPhotoSrc(photo);
+    lbImage.alt = photo.caption;
     $(".lb-count", lb).textContent = `${lbIdx + 1} / ${lbList.length}`;
     $$(".lb-thumbs button", lb).forEach((b, k) => b.setAttribute("aria-current", String(k === lbIdx)));
     const cur = $$(".lb-thumbs button", lb)[lbIdx];
@@ -104,20 +122,20 @@
       thumbs.scrollLeft += cur.getBoundingClientRect().left - thumbs.getBoundingClientRect().left
         - (thumbs.clientWidth - cur.offsetWidth) / 2;
     }
-    if (lbList.length > 1) new Image().src = lbPhotoSrc(lbList[(lbIdx + 1) % lbList.length][0]);
+    if (lbList.length > 1) new Image().src = lbPhotoSrc(lbList[(lbIdx + 1) % lbList.length]);
   }
   function lbOpen(title, list, start = 0) {
-    if (!lb) return;
+    if (!lb || !list.length) return;
     lbList = list;
     $$(".lb-prev, .lb-next", lb).forEach((button) => { button.hidden = list.length === 1; });
     $(".lb-top h3", lb).textContent = title;
     const t = $(".lb-thumbs", lb);
     t.innerHTML = "";
-    list.forEach(([n, cap], k) => {
+    list.forEach((photo, k) => {
       const b = document.createElement("button");
       b.type = "button";
-      b.setAttribute("aria-label", `Foto ${k + 1}${cap ? ": " + cap : ""}`);
-      b.innerHTML = `<img src="${src(n)}" alt="" loading="lazy">`;
+      b.setAttribute("aria-label", `Foto ${k + 1}: ${photo.caption}`);
+      b.appendChild(galleryThumbnail(photo, ""));
       b.addEventListener("click", () => lbShow(k));
       t.appendChild(b);
     });
@@ -126,7 +144,7 @@
   }
   if (lb) {
     phoneGallery.addEventListener("change", () => {
-      if (lb.open && lbList[lbIdx][0] === GUEST_TWIN_PHOTO) lbImage.src = lbPhotoSrc(GUEST_TWIN_PHOTO);
+      if (lb.open && lbList[lbIdx].mobile) lbImage.src = lbPhotoSrc(lbList[lbIdx]);
     });
     $(".lb-close", lb).addEventListener("click", () => lb.close());
     $(".lb-prev", lb).addEventListener("click", () => lbShow(lbIdx - 1));
@@ -149,32 +167,42 @@
   /* ================= Rooms (home) ================= */
   const roomsEl = $("#rooms-grid");
   if (roomsEl) {
-    ROOMS.forEach((r) => {
-      const [w, h] = DIM[r.photos[0]];
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "room";
-      b.setAttribute("aria-label", `Lihat ${r.title}, ${r.photos.length} foto`);
-      b.innerHTML = `
-        <div class="ph"><img src="${src(r.photos[0])}" width="${w}" height="${h}" alt="${r.title}" loading="lazy" decoding="async"><span class="count">${r.photos.length} foto</span></div>
-        <h3>${r.title}</h3><p>${r.text}</p>`;
-      b.addEventListener("click", () => lbOpen(r.title, r.photos.map((p) => [p, r.title])));
-      roomsEl.appendChild(b);
-    });
+    readContent("rooms").then(({ rooms }) => {
+      for (const { title, description, photos: paths } of rooms) {
+        const photos = paths.map((path) => galleryPhoto(path, title)).filter(Boolean);
+        if (!photos.length) continue;
+        const count = `${photos.length} foto`;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "room";
+        b.setAttribute("aria-label", `Lihat ${title}, ${count}`);
+        b.innerHTML = '<div class="ph"><span class="count"></span></div><h3></h3><p></p>';
+        $(".ph", b).prepend(galleryThumbnail(photos[0], title));
+        $(".count", b).textContent = count;
+        $("h3", b).textContent = title;
+        $("p", b).textContent = description;
+        b.addEventListener("click", () => lbOpen(title, photos));
+        roomsEl.appendChild(b);
+      }
+    }).catch(() => { roomsEl.textContent = "Foto ruangan belum dapat dimuat."; });
   }
 
   /* ================= Highlight (home) ================= */
   const hlEl = $("#highlight-grid");
   if (hlEl) {
-    HIGHLIGHT.forEach(([n, cap], k) => {
-      const [w, h] = DIM[n];
-      const b = document.createElement("button");
-      b.type = "button";
-      b.setAttribute("aria-label", `Lihat foto: ${cap}`);
-      b.innerHTML = `<figure><img src="${src(n)}" width="${w}" height="${h}" alt="${cap}" loading="lazy" decoding="async"><figcaption>${cap}</figcaption></figure>`;
-      b.addEventListener("click", () => lbOpen("Spot favorit", HIGHLIGHT, k));
-      hlEl.appendChild(b);
-    });
+    readContent("highlights").then(({ photos: entries }) => {
+      const photos = entries.map(({ image, title }) => galleryPhoto(image, title)).filter(Boolean);
+      photos.forEach((photo, index) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-label", `Lihat foto: ${photo.caption}`);
+        b.innerHTML = "<figure><figcaption></figcaption></figure>";
+        $("figure", b).prepend(galleryThumbnail(photo, photo.caption));
+        $("figcaption", b).textContent = photo.caption;
+        b.addEventListener("click", () => lbOpen("Spot favorit", photos, index));
+        hlEl.appendChild(b);
+      });
+    }).catch(() => { hlEl.textContent = "Highlight belum dapat dimuat."; });
   }
 
   /* ================= Reviews marquee (info) ================= */
